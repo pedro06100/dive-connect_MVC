@@ -1,0 +1,91 @@
+/* ============================================================
+   DIVE CONNECT — DESIGN SYSTEM 2025
+   Style inspiré de Meta / Facebook (clair, premium, lisible)
+   ============================================================ */
+
+:root {
+  /* ====== Couleurs primaires ====== */
+  --dc-blue: #0a66ff;
+  --dc-blue-dark: #003b82;
+  --dc-blue-light: #e7f0ff;
+
+  /* ====== Texte ====== */
+  --dc-text: #1c1e21;
+  --dc-text-light: #65676b;
+  --dc-text-lighter: #8a8d91;
+
+  /* ====== Fond global ====== */
+  --dc-bg: #f0f2f5;
+  --dc-card-bg: #ffffff;
+
+  /* ====== Bordures ====== */
+  --dc-border: #dfe1e6;
+  --dc-border-light: #e9ebee;
+
+  /* ====== Radius ====== */
+  --radius-card: 18px;
+  --radius-btn: 14px;
+  --radius-avatar: 32%;
+
+  /* ====== Ombres ====== */
+  --shadow-card: 0 4px 14px rgba(0,0,0,0.06);
+  --shadow-card-hover: 0 8px 26px rgba(0,0,0,0.08);
+  --shadow-soft: 0 2px 6px rgba(0,0,0,0.05);
+
+  /* ====== Typo ====== */
+  --font-main: "Inter", system-ui, sans-serif;
+
+  /* ====== Transitions ====== */
+  --ease: 0.25s ease;
+}
+
+/* ------------------------------------------------------------ */
+/* GLOBAL RESET                                                 */
+/* ------------------------------------------------------------ */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-main);
+  background: var(--dc-bg);
+  color: var(--dc-text);
+  overflow: hidden;
+}
+
+img { display: block; max-width: 100%; }
+
+button {
+  cursor: pointer;
+  font-family: inherit;
+  transition: var(--ease);
+}
+
+textarea, input {
+  font-family: var(--font-main);
+}
+
+/* Liens */
+a {
+  text-decoration: none;
+  color: var(--dc-blue-dark);
+}
+
+a:hover {
+  color: var(--dc-blue);
+}
+
+/* Titles */
+h1, h2, h3 {
+  font-weight: 700;
+  color: var(--dc-text);
+}
+
+/* Scrollbars */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-thumb {
+  background: #c8cdd3;
+  border-radius: 4px;
+}

@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% set active_page = "suivis" %}
+
+{% block head %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/globale.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/suivis.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<h2 class="follow-title">👥 Profils suivis</h2>
+
+{% if following|length == 0 %}
+    <p class="no-follow">Aucun suivi pour le moment.</p>
+{% endif %}
+
+<div class="follow-list">
+    {% for f in following %}
+    <div class="follow-card">
+
+        <a href="/profil/{{ f.id_user }}" class="follow-avatar-wrapper">
+            <img src="{{ f.avatar_url }}" class="follow-avatar">
+        </a>
+
+        <div class="follow-info">
+            <h3 class="follow-name">{{ f.username }}</h3>
+
+            <form method="POST" action="/unfollow/{{ f.id_user }}">
+                <button class="unfollow-btn">✔ Suivi</button>
+            </form>
+        </div>
+
+    </div>
+    {% endfor %}
+</div>
+
+{% endblock %}

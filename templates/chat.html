@@ -1,0 +1,51 @@
+<div class="chat-sidebar">
+
+    <!-- HEADER -->
+    <div class="chat-header">
+        <span class="title">Messages</span>
+        
+    </div>
+
+    <!-- ROOMS GRID (2x2) -->
+    <div class="chat-rooms-grid">
+        <button class="room-btn active" data-room="general">Général</button>
+        <button class="room-btn" data-room="voyages">Voyages</button>
+        <button class="room-btn" data-room="spots">Spots</button>
+        <button class="room-btn" data-room="photos">Photos</button>
+    </div>
+
+    <!-- MESSAGE LIST -->
+    <div id="chatMessages" class="chat-messages-list">
+        {% for msg in messages %}
+        <div class="chat-msg-item">
+            <img src="{{ msg.avatar_url }}" class="avatar">
+            <div class="content">
+                <div class="top">
+                    <span class="username">{{ msg.username }}</span>
+                    <span class="time">{{ msg.time }}</span>
+                </div>
+                <p class="text">{{ msg.text }}</p>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <!-- INPUT MESSAGE -->
+    <div class="chat-input-area">
+        <input id="chatInput" type="text" placeholder="Écrire un message...">
+        <button id="chatSend">Envoyer</button>
+    </div>
+
+    <!-- SUGGESTIONS -->
+    <div class="chat-suggestions">
+        <h4>Suggestions</h4>
+        <div class="suggest-list">
+            {% for s in suggestions %}
+            <img src="{{ s.avatar_url }}" class="suggest-avatar">
+            {% endfor %}
+        </div>
+    </div>
+
+</div>
+
+<script src="{{ url_for('static', filename='js/chat.js') }}" defer></script>

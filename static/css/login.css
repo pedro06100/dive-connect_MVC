@@ -1,0 +1,208 @@
+/* ============================================================
+   LOGIN PAGE — STYLE APPLE / META (Option C)
+   Fond flouté + obscurci, carte premium ultra lisible
+   ============================================================ */
+
+body.login-page {
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-main);
+
+    /* 📸 Image de fond */
+    background: url("../img/image_acceuil.png") no-repeat center center fixed;
+    background-size: cover;
+
+    /* 🟣 Filtre universel flouté + assombri */
+    position: relative;
+}
+
+body.login-page::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+
+    background: rgba(0, 0, 0, 0.45);       /* assombri */
+    backdrop-filter: blur(12px);           /* blur Apple Vision Pro */
+    -webkit-backdrop-filter: blur(12px);
+
+    z-index: 0;
+}
+
+/* ============================================================
+   WRAPPER GLOBAL
+   ============================================================ */
+
+.login-wrapper {
+    position: relative;
+    z-index: 1; /* passe au-dessus du blur */
+
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    gap: 100px;
+    padding: 20px;
+}
+
+/* ============================================================
+   TEXTE GAUCHE
+   ============================================================ */
+
+.login-left {
+    max-width: 450px;
+    color: white;
+}
+
+.login-title {
+    font-size: 46px;
+    font-weight: 800;
+    margin-bottom: 12px;
+    color: #e5e5e5;
+    text-shadow: 0 3px 12px rgba(255, 255, 255, 0.945);
+}
+
+.login-subtitle {
+    font-size: 18px;
+    line-height: 1.5;
+    color: #e5e5e5;
+
+    text-shadow: 0 3px 10px rgba(255, 255, 255, 0.812);
+}
+
+/* ============================================================
+   FORMULAIRE (CARTE PREMIUM)
+   ============================================================ */
+
+.login-right {
+    background: rgba(255, 255, 255, 0.88);  /* translucide très premium */
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+
+    border-radius: var(--radius-card);
+    border: 1px solid rgba(255,255,255,0.25);
+
+    padding: 40px 46px;
+
+    min-width: 360px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.25);
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+.login-logo {
+    width: 70px;
+    margin-bottom: 10px;
+    border-radius: 25px;
+}
+
+/* FORMULAIRE */
+.login-form {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+/* Inputs */
+.login-form input {
+    background: rgba(255,255,255,0.85);
+    border: 1px solid var(--dc-border);
+    border-radius: var(--radius-btn);
+    padding: 14px 16px;
+    font-size: 15px;
+    color: var(--dc-text);
+    transition: var(--ease);
+}
+
+.login-form input:focus {
+    outline: none;
+    border-color: var(--dc-blue);
+    box-shadow: 0 0 0 3px rgba(10,102,255,0.25);
+}
+
+/* ============================================================
+   BOUTONS
+   ============================================================ */
+
+.btn-primary {
+    background: var(--dc-blue);
+    color: white;
+    padding: 14px 16px;
+    border-radius: var(--radius-btn);
+    border: none;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--ease);
+}
+
+.btn-primary:hover {
+    background: var(--dc-blue-dark);
+}
+
+.btn-secondary {
+    text-align: center;
+
+    background: rgba(255,255,255,0.7);
+    border: 1px solid var(--dc-blue);
+    color: var(--dc-blue);
+
+    padding: 12px 16px;
+    border-radius: var(--radius-btn);
+    font-size: 15px;
+    font-weight: 600;
+
+    transition: var(--ease);
+}
+
+.btn-secondary:hover {
+    background: var(--dc-blue-light);
+    color: var(--dc-blue-dark);
+}
+
+/* ============================================================
+   SÉPARATEUR
+   ============================================================ */
+
+.separator {
+    text-align: center;
+    color: var(--dc-text-light);
+    font-size: 14px;
+}
+
+.separator::before,
+.separator::after {
+    content: "";
+    display: inline-block;
+    width: 40%;
+    height: 1px;
+    background: var(--dc-border);
+    vertical-align: middle;
+    margin: 0 6px;
+}
+
+/* ====================== LIEN MOT DE PASSE ====================== */
+
+.forgot {
+    text-align: center;
+    font-size: 14px;
+    color: var(--dc-blue-dark);
+}
+
+.forgot:hover {
+    color: var(--dc-blue);
+}
+
+/* ====================== RESPONSIVE ====================== */
+
+@media (max-width: 900px) {
+    .login-wrapper {
+        flex-direction: column;
+        gap: 50px;
+        text-align: center;
+    }
+}

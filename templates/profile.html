@@ -1,0 +1,137 @@
+{% extends "base.html" %}
+{% block body_class %}profile-page{% endblock %}
+{% set active_page = "profile" %}
+{% block chat %}{% endblock %}
+
+{% block head %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/globale.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/profile.css') }}">
+{% endblock %}
+
+
+{% block content %}
+
+<div class="center-panel profile-container">
+
+    <!-- COVER -->
+    <div class="profile-cover">
+        <img src="{{ user.cover_photo or url_for('static', filename='img/default_cover.jpg') }}" class="cover-img">
+
+        <button class="cover-edit-btn" id="editCoverBtn">Éditer</button>
+
+        <div class="avatar-wrapper">
+            <img src="{{ user.avatar_url or url_for('static', filename='img/default_avatar.png') }}" class="profile-avatar">
+
+            <button class="avatar-edit-btn" id="editAvatarBtn">
+                <svg viewBox="0 0 24 24" width="20" height="20">
+                    <path fill="currentColor"
+                        d="M12 2l3 4h-2v4h-2V6H9l3-4zM5 20v-2h14v2H5z" />
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    <!-- USER HEADER -->
+    <div class="profile-stats-card">
+        <h2 class="user-name">{{ user.username }}</h2>
+        <p class="user-tag">@{{ user.username }}</p>
+
+        <div class="stats-row">
+            <div class="stat-block">
+                <strong>{{ gallery|length }}</strong>
+                <span>Publications</span>
+            </div>
+            <div class="stat-block">
+                <strong>{{ followers }}</strong>
+                <span>Followers</span>
+            </div>
+            <div class="stat-block">
+                <strong>{{ following }}</strong>
+                <span>Suivis</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- GRID -->
+    <div class="profile-grid">
+
+        <!-- PROFIL -->
+        <div class="profile-card">
+            <div class="card-header-row">
+                <h3>Profil</h3>
+                <button id="editProfileBtn" class="edit-profile-btn">Modifier</button>
+            </div>
+
+            <ul>
+                <li>🏙 {{ user.location or "Non renseigné" }}</li>
+                <li>🤿 {{ user.divelevel or user.dive_level }}</li>
+                <li>🎖 {{ user.certification or "Certification non renseignée" }}</li>
+                <li>📊 {{ user.total_dives or "0" }} plongées</li>
+                <li>📷 {{ user.speciality or "Aucune spécialité" }}</li>
+                <li>🗓 Dernière plongée : {{ user.last_dive_date or "Non renseignée" }}</li>
+            </ul>
+        </div>
+
+        <!-- À PROPOS -->
+        <div class="profile-card">
+            <h3>À propos</h3>
+            <p>{{ user.bio or "Aucune biographie pour le moment." }}</p>
+        </div>
+
+        <!-- DISTINCTIONS -->
+        <div class="profile-card">
+            <h3>Distinctions DiveConnect</h3>
+            <ul>
+                <li>🏅 Explorateur certifié</li>
+                <li>📸 Photographe sous-marin</li>
+                <li>🌍 Protecteur des océans</li>
+                <li>🤿 Membre DiveConnect</li>
+            </ul>
+        </div>
+
+    </div>
+
+    <!-- GALERIE -->
+    <h3 class="gallery-title">Ma Galerie</h3>
+    <div class="gallery-grid">
+        {% for post in gallery %}
+        <div class="gallery-item">
+            <img src="{{ post.image_path }}" class="gallery-img">
+            <p class="caption">{{ post.description }}</p>
+        </div>
+        {% endfor %}
+    </div>
+
+</div>
+
+<!-- MODALE COVER -->
+<div id="coverModal" class="modal hidden">
+    <div class="modal-content">
+        <h3>Changer la photo de couverture</h3>
+        <input type="file" id="coverInput" accept="image/*">
+        <img id="coverPreview" class="preview-img">
+
+        <div class="modal-actions">
+            <button id="closeCoverModal" class="btn-cancel">Annuler</button>
+            <button id="saveCoverBtn" class="btn-save">Sauvegarder</button>
+        </div>
+    </div>
+</div>
+
+<!-- MODALE AVATAR -->
+<div id="avatarModal" class="modal hidden">
+    <div class="modal-content">
+        <h3>Changer la photo de profil</h3>
+        <input type="file" id="avatarInput" accept="image/*">
+        <img id="avatarPreview" class="preview-img">
+
+        <div class="modal-actions">
+            <button id="closeAvatarModal" class="btn-cancel">Annuler</button>
+            <button id="saveAvatarBtn" class="btn-save">Sauvegarder</button>
+        </div>
+    </div>
+</div>
+
+<script src="{{ url_for('static', filename='js/profile.js') }}"></script>
+
+{% endblock %}

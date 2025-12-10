@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DiveConnect</title>
+
+    <!-- STYLES GLOBAUX -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/header.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/chat.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/layout.css') }}">
+
+    {% block head %}{% endblock %}
+</head>
+
+<body>
+<div class="navbar">
+    <div class="navbar-left">
+        <img class="nav-logo" src="/static/img/logo.png" alt="DiveConnect">
+        <span class="nav-title">DiveConnect</span>
+    </div>
+
+    <div class="navbar-links">
+        <a href="/feed" class="{% if active_page == 'feed' %}active{% endif %}">Feed</a>
+        <a href="/spot" class="{% if active_page == 'spot' %}active{% endif %}">Spots</a>
+        <a href="/profile" class="{% if active_page == 'profile' %}active{% endif %}">Profil</a>
+    </div>
+
+    <div class="nav-search-container">
+        <input id="userSearchInput" class="nav-search-input"
+            type="text" autocomplete="off"
+            placeholder="Rechercher un utilisateur...">
+        <div id="searchResults" class="search-results"></div>
+    </div>
+
+    <!-- 🔥 AJOUTER LE BOUTON BURGER ICI -->
+    <div class="burger-menu" id="burgerMenu">
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+</div>
+
+<!-- 🔥 AJOUTER LE MENU MOBILE juste APRÈS la NAVBAR -->
+<div class="mobile-menu" id="mobileMenu">
+    <a href="/feed">Feed</a>
+    <a href="/spots">Spots</a>
+    <a href="/profile">Profil</a>
+</div>
+
+
+    <!-- LAYOUT PRINCIPAL -->
+    {% if fullpage %}
+    {# Mode pleine page : aucune colonne gauche, aucune colonne droite, aucun chat #}
+    {% block fullpage_content %}{% endblock %}
+{% else %}
+    <div class="layout">
+
+        <div class="left-panel">
+            {% block left %}{% endblock %}
+        </div>
+
+        <div class="center-panel">
+            {% block content %}{% endblock %}
+        </div>
+
+        <div class="chat-panel">
+            {% block chat %}
+            {% include "chat.html" %}
+            {% endblock %}
+        </div>
+
+    </div>
+{% endif %}
+
+
+    <script src="{{ url_for('static', filename='js/search.js') }}" defer></script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    const burger = document.getElementById("burgerMenu");
+    const mobileMenu = document.getElementById("mobileMenu");
+
+    burger.addEventListener("click", () => {
+        burger.classList.toggle("active");
+        mobileMenu.classList.toggle("open");
+    });
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,40 @@
+/* ============================================================
+   LAYOUT GLOBAL — Meta Style
+   ============================================================ */
+
+.layout {
+  display: grid;
+  grid-template-columns: 260px 1fr 350px;
+  height: calc(100vh - 70px);
+  margin-top: 70px;
+  gap: 25px;
+  padding: 20px 20px;
+  overflow: hidden;
+}
+
+/* LEFT COLUMN */
+.left-panel {
+  overflow-y: auto;
+  padding-right: 6px;
+}
+
+/* CENTER COLUMN */
+.center-panel {
+  overflow-y: auto;
+  padding-right: 8px;
+}
+
+/* CHAT COLUMN */
+.chat-panel {
+  overflow: hidden;
+}
+
+/* RESPONSIVE */
+@media (max-width: 1200px) {
+  .chat-panel { display: none; }
+}
+
+@media (max-width: 950px) {
+  .left-panel { display: none; }
+  .center-panel { width: 100%; }
+}

@@ -1,0 +1,431 @@
+/* ============================================================
+   CREATE POST CARD — Meta Style 2025
+   ============================================================ */
+
+.create-post-card {
+    background: var(--dc-card-bg);
+    padding: 22px 26px;
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card);
+    border: 1px solid var(--dc-border-light);
+    margin-bottom: 30px;
+}
+
+.create-title {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.create-text {
+    width: 100%;
+    min-height: 110px;
+    padding: 14px;
+    background: #f7f8fa;
+    border: 1px solid var(--dc-border);
+    border-radius: var(--radius-btn);
+    resize: none;
+}
+
+/* UPLOAD SECTION */
+.upload-section {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Cache l'input natif */
+.upload-label input[type="file"] {
+    display: none;
+}
+
+/* Bouton d'upload custom */
+.upload-label {
+    background: var(--dc-blue-light);
+    padding: 10px 16px;
+    border-radius: var(--radius-btn);
+    color: var(--dc-blue-dark);
+    font-weight: 600;
+    cursor: pointer;
+    border: 1px solid var(--dc-border);
+    transition: var(--ease);
+}
+
+.upload-label:hover {
+    background: #d7e6ff;
+    border-color: var(--dc-blue);
+}
+
+/* Image preview */
+.preview {
+    width: 100%;
+    max-height: 260px;
+    border-radius: var(--radius-card);
+    object-fit: cover;
+    margin-top: 10px;
+    box-shadow: var(--shadow-soft);
+}
+
+/* BOUTON PUBLISH */
+.create-btn {
+    background: var(--dc-blue);
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: var(--radius-btn);
+    font-weight: 600;
+    margin-top: 10px;
+    transition: var(--ease);
+}
+
+.create-btn:hover {
+    background: var(--dc-blue-dark);
+}
+
+
+/* ============================================================
+   POST CARD — Meta Style 2025
+   ============================================================ */
+
+.post-card {
+    background: var(--dc-card-bg);
+    padding: 24px;
+    border-radius: var(--radius-card);
+    border: 1px solid var(--dc-border-light);
+    box-shadow: var(--shadow-card);
+    margin-bottom: 28px;
+    transition: var(--ease);
+}
+
+.post-card:hover {
+    box-shadow: var(--shadow-card-hover);
+    transform: translateY(-2px);
+}
+
+/* HEADER */
+.post-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.post-avatar-wrapper {
+    position: relative;
+}
+
+.post-avatar {
+    width: 58px;
+    height: 58px;
+    border-radius: var(--radius-avatar);
+    border: 3px solid #ececec;
+    object-fit: cover;
+    box-shadow: var(--shadow-soft);
+}
+
+/* Rendre le nom plus visible */
+.post-user {
+    font-size: 19px;
+    font-weight: 800;
+    color: var(--dc-text);
+    margin: 0;
+}
+
+/* Date plus discrète */
+.post-date {
+    font-size: 12px;
+    color: var(--dc-text-lighter);
+}
+
+/* Améliore l’espacement info header */
+.post-user-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+/* FOLLOW BUTTON (mini +) */
+.follow-mini {
+    position: absolute;
+    bottom: -4px;
+    right: -4px;
+}
+
+.follow-mini button {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    border: none;
+    background: var(--dc-blue);
+    color: white;
+    font-size: 18px;
+    box-shadow: var(--shadow-soft);
+    transition: var(--ease);
+}
+
+.follow-mini button:hover {
+    transform: scale(1.12);
+}
+
+/* TEXT */
+.post-text {
+    margin-top: 10px;
+    line-height: 1.55;
+    color: var(--dc-text);
+}
+
+/* IMAGE */
+.post-image {
+    width: 100%;
+    margin-top: 10px;
+    border-radius: 16px;
+    box-shadow: var(--shadow-soft);
+}
+
+/* ACTIONS */
+.post-actions {
+    margin-top: 14px;
+    display: flex;
+    gap: 20px;
+    border-top: 1px solid var(--dc-border-light);
+    padding-top: 12px;
+}
+
+.action-btn {
+    border: none;
+    background: none;
+    font-size: 18px;
+    color: var(--dc-text-light);
+    transition: var(--ease);
+}
+
+.action-btn:hover {
+    color: var(--dc-blue);
+}
+
+.action-count {
+    font-size: 14px;
+}
+
+
+/* ============================================================
+   COMMENTS
+   ============================================================ */
+
+.comments-section {
+    margin-top: 12px;
+    padding-top: 14px;
+    border-top: 1px solid var(--dc-border-light);
+}
+
+.comment-item {
+    margin-bottom: 8px;
+}
+
+.comment-author {
+    font-weight: 600;
+    color: var(--dc-blue-dark);
+}
+
+.comment-form {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.comment-input {
+    flex: 1;
+    padding: 12px;
+    background: #f7f8fa;
+    border-radius: 12px;
+    border: 1px solid var(--dc-border);
+}
+
+.comment-send-btn {
+    padding: 10px 16px;
+    background: var(--dc-blue);
+    border-radius: 12px;
+    color: white;
+    border: none;
+    font-weight: 600;
+    transition: var(--ease);
+}
+
+.comment-send-btn:hover {
+    background: var(--dc-blue-dark);
+}
+
+
+/* ============================================================
+   LEFT PANEL (Sidebar Profil) — Meta Style 2025
+   ============================================================ */
+
+.premium-profile-card {
+    background: var(--dc-card-bg);
+    padding: 20px;
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card);
+    border: 1px solid var(--dc-border-light);
+    text-align: center;
+}
+
+.premium-avatar {
+    width: 80px;
+    height: 80px;
+    border-radius: var(--radius-avatar);
+    border: 3px solid #fff;
+    object-fit: cover;
+    box-shadow: var(--shadow-soft);
+}
+
+.premium-username {
+    font-weight: 700;
+    font-size: 17px;
+    color: var(--dc-text);
+    margin-top: 10px;
+}
+
+.premium-email {
+    font-size: 14px;
+    color: var(--dc-text-light);
+    margin-bottom: 12px;
+}
+
+/* Menu Sidebar */
+.premium-menu {
+    list-style: none;
+    padding: 0;
+    margin-top: 10px;
+}
+
+.premium-menu li {
+    padding: 10px 12px;
+    border-radius: var(--radius-btn);
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--dc-text);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: var(--ease);
+}
+
+.premium-menu li:hover {
+    background: var(--dc-blue-light);
+    color: var(--dc-blue-dark);
+}
+
+.logout {
+    color: #b03a3a !important;
+}
+
+.logout:hover {
+    background: #ffe5e5 !important;
+    color: #ff3b3b !important;
+}
+/* ============================================================
+   🔥 RESPONSIVE MOBILE DIVE CONNECT — FEED
+   ============================================================ */
+
+@media (max-width: 768px) {
+
+    /* ----- LAYOUT GLOBAL ----- */
+
+    .layout {
+        display: block !important;             /* Fin de la grille */
+        padding: 10px !important;
+        margin-top: 70px !important;           /* espace sous la navbar */
+        overflow: visible !important;
+    }
+
+    .left-panel,
+    .chat-panel {
+        display: none !important;              /* Masquer sidebar + chat */
+    }
+
+    .center-panel {
+        width: 100% !important;
+        max-width: 100% !important;
+        padding: 0 10px !important;
+        margin: 0 auto !important;
+    }
+
+
+    /* ----- CREATE POST CARD ----- */
+
+    .create-post-card {
+        padding: 18px 16px !important;
+        border-radius: 16px;
+        margin-bottom: 20px;
+    }
+
+    .create-title {
+        font-size: 18px !important;
+    }
+
+    .create-text {
+        min-height: 90px;
+        font-size: 15px;
+    }
+
+
+    /* ----- POST CARD ----- */
+
+    .post-card {
+        padding: 18px 16px !important;
+        border-radius: 16px !important;
+        gap: 14px !important;
+    }
+
+    .post-avatar {
+        width: 48px !important;
+        height: 48px !important;
+    }
+
+    .post-user {
+        font-size: 16px !important;
+    }
+
+    .post-date {
+        font-size: 12px !important;
+    }
+
+    .post-image {
+        max-height: 300px !important;
+    }
+
+
+    /* ----- ACTIONS ----- */
+
+    .post-actions {
+        gap: 10px !important;
+        justify-content: space-between;
+    }
+
+    .action-btn {
+        font-size: 14px !important;
+        padding: 6px 10px !important;
+    }
+
+
+    /* ----- COMMENTAIRES ----- */
+
+    .comment-input {
+        font-size: 14px !important;
+        padding: 10px 12px !important;
+    }
+
+    .comment-send-btn {
+        padding: 10px 14px !important;
+        font-size: 14px !important;
+    }
+
+
+    /* ----- BOUTON FLOTTANT PUBLISH (optionnel) ----- */
+    .publish-btn {
+        right: 15px !important;
+        bottom: 20px !important;
+        padding: 12px 20px !important;
+        font-size: 15px !important;
+    }
+}

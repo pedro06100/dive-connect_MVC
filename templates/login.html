@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DiveConnect - Connexion</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/globale.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/login.css') }}">
+</head>
+
+<body class="login-page">
+
+<div class="login-wrapper">
+
+    <!-- Colonne gauche -->
+    <div class="login-left">
+        <h1 class="login-title">DiveConnect</h1>
+        <p class="login-subtitle">
+            Partagez vos expériences, échangez avec d’autres plongeurs <br>
+            et explorez les plus beaux spots du monde.
+        </p>
+    </div>
+
+    <!-- Formulaire -->
+    <div class="login-right">
+
+        <img src="{{ url_for('static', filename='img/logo.png') }}" class="login-logo">
+
+        <form id="loginForm" class="login-form">
+            <input type="email" id="email" placeholder="Adresse e-mail" required>
+            <input type="password" id="password" placeholder="Mot de passe" required>
+
+            <button type="submit" class="btn-primary">Se connecter</button>
+
+            <div class="separator">ou</div>
+
+            <a href="/register" class="btn-secondary">Créer un compte</a>
+
+            <a href="#" class="forgot">Mot de passe oublié ?</a>
+        </form>
+
+    </div>
+
+</div>
+
+<script src="{{ url_for('static', filename='js/auth.js') }}"></script>
+
+</body>
+</html>

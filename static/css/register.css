@@ -1,0 +1,206 @@
+body {
+    background: #f1f3f7;
+    overflow: hidden;
+}
+
+/* Conteneur global */
+.full-page {
+    width: 100%;
+    height: calc(100vh - 80px); /* écran - navbar */
+    display: flex;
+    justify-content: center;
+    align-items: center;        /* centré verticalement */
+    padding-top: 0;
+    margin-top: -20px;          /* remonte légèrement le bloc */
+}
+
+/* Neutralise layout */
+.layout > .left-panel,
+.layout > .chat-panel {
+    display: none !important;
+}
+.layout {
+    grid-template-columns: 1fr !important;
+}
+
+/* Wrapper */
+.register-wrapper {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+}
+
+/* Carte register */
+.register-card {
+    background: white;
+    padding: 40px 45px;
+    width: 480px;
+    border-radius: 20px;
+    box-shadow: 0 6px 22px rgba(0,0,0,0.12);
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.register-card::-webkit-scrollbar {
+    width: 8px;
+}
+.register-card::-webkit-scrollbar-thumb {
+    background: #d0d0d0;
+    border-radius: 8px;
+}
+
+/* TITRE */
+.title-main {
+    text-align: center;
+    font-size: 26px;
+    margin-bottom: 20px;
+    font-weight: 700;
+}
+
+/* SECTION PHOTOS */
+.photos-section {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 18px;
+}
+
+.photo-block {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.avatar-preview-wrapper {
+    display: flex;
+    justify-content: center;
+}
+
+.avatar-preview {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #e5e5e5;
+}
+
+.cover-preview-wrapper {
+    width: 100%;
+}
+
+.cover-preview {
+    width: 100%;
+    height: 72px;
+    border-radius: 12px;
+    border: 1px dashed #d0d0d0;
+    background: #fafafa;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    color: #777;
+    text-align: center;
+    padding: 4px;
+    overflow: hidden;
+}
+
+/* Label d'upload */
+.photo-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #005fd1;
+    cursor: pointer;
+    display: inline-flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.photo-label input {
+    display: none;
+}
+
+.photo-sub {
+    font-size: 11px;
+    color: #888;
+    font-weight: 400;
+}
+
+/* Ligne de deux inputs */
+.input-row {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 14px;
+}
+
+/* Inputs & selects */
+input, select {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #dcdcdc;
+    border-radius: 12px;
+    background: #fafafa;
+    font-size: 15px;
+}
+
+/* Boutons "Femme/Homme" */
+.gender-btn {
+    flex: 1;
+    padding: 14px;
+    border-radius: 12px;
+    border: 1px solid #dcdcdc;
+    background: #fafafa;
+    cursor: pointer;
+    font-size: 15px;
+    transition: 0.2s;
+}
+.gender-btn.active {
+    background: #007bff;
+    color: white;
+    border-color: #0065d6;
+}
+
+.label {
+    font-size: 15px;
+    margin: 8px 0 6px;
+    font-weight: 600;
+}
+
+/* Paragraphe légal */
+.terms {
+    font-size: 12px;
+    color: #555;
+    line-height: 1.4;
+}
+.terms a {
+    color: #005fd1;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+/* Description */
+.description {
+    font-size: 13px;
+    color: #555;
+    margin-bottom: 20px;
+    margin-top: 10px;
+}
+
+/* Button */
+.btn-primary.full {
+    width: 100%;
+    padding: 14px;
+    border-radius: 12px;
+    background: #127bff;
+    color: white;
+    border: none;
+    font-size: 17px;
+    cursor: pointer;
+    margin-top: 8px;
+    font-weight: 600;
+}
+
+.login-link {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 15px;
+}

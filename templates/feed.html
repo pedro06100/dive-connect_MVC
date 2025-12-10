@@ -1,0 +1,141 @@
+{% extends "base.html" %}
+{% set active_page = "feed" %}
+
+{% block head %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/globale.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/feed.css') }}">
+{% endblock %}
+
+{% block left %}
+<div class="premium-profile-card">
+
+    <div class="premium-top-section">
+        <div class="premium-avatar-wrapper">
+            <img src="{{ user.avatar_url }}" class="premium-avatar">
+        </div>
+
+        <h3 class="premium-username">{{ user.username }}</h3>
+        <p class="premium-email">{{ user.email }}</p>
+    </div>
+
+    <div class="premium-bottom-section">
+        <ul class="premium-menu">
+            <li onclick="location.href='/carnet'"><span>📘</span> Mon carnet</li>
+            <li onclick="location.href='/suivis'"><span>👥</span> Suivis</li>
+            <li onclick="location.href='/spot'"><span>📍</span> Spots</li>
+            <li><span>🤿</span> Dive Center</li>
+            <li id="logoutBtn" class="logout"><span>🚪</span> Se déconnecter</li>
+        </ul>
+    </div>
+
+</div>
+{% endblock %}
+
+{% block content %}
+
+<!-- ================================ -->
+<!--        CREATE POST MODERNE       -->
+<!-- ================================ -->
+<div class="create-post-card">
+    <h3 class="create-title">Partager une expérience</h3>
+
+    <textarea id="postText" class="create-text" placeholder="Raconte ta plongée..."></textarea>
+
+    <div class="upload-section">
+        <label class="upload-label">
+            📸 Ajouter une photo
+            <input type="file" id="postImage" accept="image/*">
+        </label>
+        <img id="previewImage" class="preview hidden">
+    </div>
+
+    <button id="publishPost" class="create-btn">Publier</button>
+</div>
+
+<!-- ================================ -->
+<!--            FEED TITLE            -->
+<!-- ================================ -->
+<h2 class="feed-header">Fil d’actualité</h2>
+
+{% if posts|length == 0 %}
+<p class="post-empty">Aucun post pour le moment.</p>
+{% endif %}
+
+<!-- ================================ -->
+<!--            ALL POSTS             -->
+<!-- ================================ -->
+{% for post in posts %}
+<div class="post-card">
+
+    <!-- HEADER -->
+    <div class="post-header">
+
+        <div class="post-avatar-wrapper">
+            <img class="post-avatar" src="{{ post.avatar_url or '/static/img/default_avatar.png' }}">
+
+            {% if post.id_user != user["id_user"] and not is_following(user["id_user"], post.id_user) %}
+            <form method="POST" action="/follow/{{ post.id_user }}" class="follow-mini">
+                <button>+</button>
+            </form>
+            {% endif %}
+        </div>
+
+        <div class="post-user-info">
+            <p class="post-user">{{ post.username }}</p>
+            <p class="post-date">{{ post.created_at }}</p>
+        </div>
+    </div>
+
+    <!-- TEXTE -->
+    {% if post.content %}
+    <p class="post-text">{{ post.content }}</p>
+    {% endif %}
+
+    <!-- IMAGE -->
+    {% if post.image_url %}
+    <img class="post-image" src="{{ post.image_url }}">
+    {% endif %}
+
+    <!-- ACTIONS -->
+    <div class="post-actions">
+        <button class="action-btn like-btn" data-post="{{ post.id_post }}">❤️</button>
+        <span class="action-count">{{ post.like_count }}</span>
+
+        <button class="action-btn comment-toggle-btn" data-post="{{ post.id_post }}">💬</button>
+        <span class="action-count">{{ post.comment_count }}</span>
+
+        <button class="action-btn share-btn" data-post="{{ post.id_post }}">🔁</button>
+    </div>
+
+    <!-- COMMENTAIRES -->
+    <div class="comments-section">
+        {% for c in post.comments %}
+        <div class="comment-item">
+            <strong class="comment-author">{{ c.username }}</strong>
+            <span class="comment-text">{{ c.comment }}</span>
+        </div>
+        {% endfor %}
+
+        <div class="comment-form">
+            <textarea class="comment-input"
+                    data-post="{{ post.id_post }}"
+                    placeholder="Ajouter un commentaire..."></textarea>
+
+            <button class="comment-send-btn submit-comment"
+                    data-post="{{ post.id_post }}">
+                Publier
+            </button>
+        </div>
+    </div>
+
+</div>
+{% endfor %}
+
+<script>
+window.currentUsername = "{{ user.username }}";
+window.currentAvatar = "{{ user.avatar_url }}";
+</script>
+
+<script src="{{ url_for('static', filename='js/feed.js') }}" defer></script>
+
+{% endblock %}

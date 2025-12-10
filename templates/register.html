@@ -1,0 +1,119 @@
+{% extends "base.html" %}
+{% set active_page = "" %}
+
+{% block head %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/register.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/globale.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<div class="full-page">
+    <div class="register-wrapper">
+
+        <div class="register-card">
+
+            <h1 class="title-main">Créer un compte</h1>
+
+            <!-- SECTION PHOTOS -->
+            <div class="photos-section">
+                <div class="photo-block">
+                    <div class="avatar-preview-wrapper">
+                        <img id="avatarPreview" src="{{ url_for('static', filename='img/default_avatar.png') }}" class="avatar-preview">
+                    </div>
+                    <label class="photo-label">
+                        Photo de profil
+                        <span class="photo-sub">Facultatif</span>
+                        <input type="file" id="avatar" name="avatar" accept="image/*">
+                    </label>
+                </div>
+
+                <div class="photo-block">
+                    <div class="cover-preview-wrapper">
+                        <div id="coverPreview" class="cover-preview">
+                            Photo de couverture
+                        </div>
+                    </div>
+                    <label class="photo-label">
+                        Importer une couverture
+                        <span class="photo-sub">Facultatif</span>
+                        <input type="file" id="cover_photo" name="cover_photo" accept="image/*">
+                    </label>
+                </div>
+            </div>
+
+            <!-- FORMULAIRE -->
+            <form id="registerForm" enctype="multipart/form-data">
+
+                <!-- Prénom + Nom (fusionnés en username pour la DB) -->
+                <div class="input-row">
+                    <input type="text" id="firstname" placeholder="Prénom" required>
+                    <input type="text" id="lastname" placeholder="Nom" required>
+                </div>
+
+                <!-- Date de naissance -->
+                <label class="label">Date de naissance</label>
+                <input type="date" id="birthdate" name="birthdate" required>
+
+                <!-- Sexe -->
+                <label class="label">Sexe</label>
+                <div class="input-row">
+                    <button type="button" class="gender-btn" data-value="Femme">Femme</button>
+                    <button type="button" class="gender-btn" data-value="Homme">Homme</button>
+                </div>
+                <input type="hidden" id="gender">
+
+                <!-- Niveau de plongée -->
+                <label class="label">Niveau de plongée</label>
+                <select id="divelevel" name="divelevel" required>
+                    <option value="">Sélectionnez votre niveau</option>
+                    <option>Débutant</option>
+                    <option>PE20</option>
+                    <option>PA20</option>
+                    <option>PA40</option>
+                    <option>Niveau 2</option>
+                    <option>Niveau 3</option>
+                </select>
+
+                <select id="dive_level" name="dive_level" required>
+                    <option value="">Certification</option>
+                    <option>FFESSM</option>
+                    <option>PADI</option>
+                    <option>SSI</option>
+                    <option>Autre</option>
+                </select>
+
+                <!-- Email -->
+                <input type="email" id="email" name="email" placeholder="Numéro mobile ou e-mail" required>
+
+                <!-- Mot de passe -->
+                <input type="password" id="password" name="password" placeholder="Nouveau mot de passe" required>
+
+                <!-- Texte légal -->
+                <p class="terms">
+                    En rejoignant DiveConnect, la communauté des passionnés de plongée sous-marine, vous acceptez nos
+                    <a href="#">Conditions générales</a>,
+                    notre <a href="#">Politique de confidentialité</a>
+                    et notre <a href="#">Politique d’utilisation des cookies</a>.
+                </p>
+
+                <!-- Texte descriptif -->
+                <p class="description">
+                    Plongez dans la communauté DiveConnect : partagez vos plongées, échangez avec d’autres explorateurs sous-marins et restez informé de nos actualités.
+                </p>
+
+                <button type="submit" class="btn-primary full">S’inscrire</button>
+            </form>
+
+            <p class="login-link">
+                Vous avez déjà un compte ? <a href="/">Se connecter</a>
+            </p>
+
+        </div>
+
+    </div>
+</div>
+
+<script src="{{ url_for('static', filename='js/register.js') }}"></script>
+
+{% endblock %}
